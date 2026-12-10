@@ -1523,3 +1523,41 @@ seen_at,market_id,live,outcome1,bids,offers,last,shares_traded,usd_traded
 2026-12-10T10:57:51Z,aec-atp-santav-gonvil-2026-12-10,0,Santiago Rodriguez Taverna,0.4200:22|0.4100:850.58|0.4000:3011.5|0.3900:1505|0.3800:1500|0.3500:100.29,0.4300:96|0.4400:771.9|0.4500:2974.44|0.4600:1512|0.4700:1567|0.5000:98.95,0.4100,600.8100,240.3160
 2026-12-10T10:57:51Z,aec-atp-leosto-lorrod-2026-12-11,0,Leonardo Storck,0.2900:714.41|0.1300:76|0.0500:22|0.0400:146|0.0300:476|0.0200:223,0.3100:3.9|0.3300:20|0.3400:600|0.3700:111|0.5400:21|0.6200:187,0.2900,956.2300,311.0312
 2026-12-10T10:57:51Z,aec-atp-juafic-lucsil-2026-12-11,0,Juan Pablo Ficovich,0.4300:1500|0.4200:1530|0.4100:1523|0.4000:600|0.3900:20|0.3700:70,0.4400:30|0.4500:2100|0.4600:1517|0.4700:1517|0.4800:70|0.5000:500,0.2900,3332.1900,1455.9499
+2026-12-10T11:15:35Z,aec-atp-rarpie-kenmiy-2026-12-09,1,Rares Teodor Pieleanu,,,0.0900,37090.5500,8670.8765
+2026-12-10T11:15:35Z,aec-atp-aidmch-lorrot-2026-12-10,1,Aidan McHugh,,,0.8800,49368.1600,37848.9919
+2026-12-10T11:15:35Z,aec-atp-dujajd-azioua-2026-12-10,1,Duje Ajdukovic,,,0.5700,38838.2200,27706.5709
+2026-12-10T11:15:35Z,aec-atp-juamar-robbae-2026-12-10,1,Juan Martin,,,0.0500,59800.7700,13191.1846
+2026-12-10T11:15:35Z,aec-atp-luimax-marbor-2026-12-10,1,Lui Maxted,,,0.5000,31826.3100,24363.5147
+2026-12-10T11:15:35Z,aec-atp-geokra-aledec-2026-12-09,1,Georgii Kravchenko,,,0.5400,3173.7000,1796.2955
+2026-12-10T11:15:35Z,aec-atp-maxwis-ninehr-2026-12-10,0,Max Wiskandt,,,0.6200,127.0800,79.8355
+2026-12-10T11:15:35Z,aec-atp-johmon-aughol-2026-12-10,0,Johannus Monday,,,0.4500,6694.5700,2986.3813
+2026-12-10T11:15:35Z,aec-atp-gilbai-flobro-2026-12-10,0,Gilles Arnaud Bailly,,,0.6800,2786.7700,1864.7524
+2026-12-10T11:15:35Z,aec-atp-lukpok-domrec-2026-12-10,0,Lukas Pokorny,,,0.7200,5637.1200,3723.7212
+2026-12-10T11:15:35Z,aec-atp-artcaz-ivamar-2026-12-09,0,Arthur Cazaux,,,0.9200,2292.8300,1891.6973
+2026-12-10T11:15:35Z,aec-atp-reisak-piebas-2026-12-10,0,Rei Sakamoto,,,0.7000,7234.7000,5264.6258
+2026-12-10T11:15:35Z,aec-atp-vlaorl-javcos-2026-12-09,0,Vladyslav Orlov,,,0.1700,901.0000,192.2553
+2026-12-10T11:15:35Z,aec-atp-fedgom-lorgag-2026-12-10,0,Federico Agustin Gomez,,,0.7600,4005.8700,2671.5061
+2026-12-10T11:15:35Z,aec-atp-alvmez-nickic-2026-12-10,0,Alvaro Guillen Meza,,,0.3800,7393.1600,2778.8845
+2026-12-10T11:15:35Z,aec-atp-nichol-matalv-2026-12-10,0,Nicolas Hollender,,,0.0600,1438.7900,135.5356
+2026-12-10T11:15:35Z,aec-atp-kescho-lucamb-2026-12-10,0,Keshav Chopra,,,,0.0000,0.0000
+2026-12-10T11:15:35Z,aec-atp-elmmoe-filpie-2026-12-10,0,Elmer Moeller,,,0.5900,6377.0100,3808.3072
+2026-12-10T11:15:35Z,aec-atp-valabo-brufer-2026-12-10,0,Valerio Aboian,,,0.8300,1135.8700,916.8748
+2026-12-10T11:15:35Z,aec-atp-juagom-feldio-2026-12-10,0,Juan Sebastian Gomez,,,0.7100,4500.5500,2762.0804
+2026-12-10T11:15:35Z,aec-atp-fedcin-joesch-2026-12-10,0,Federico Cina,,,0.6300,2108.0300,1307.5478
+2026-12-10T11:15:35Z,aec-atp-marlan-darbla-2026-12-10,0,Martin Landaluce,,,0.6200,4223.1000,2613.5972
+2026-12-10T11:15:35Z,aec-atp-matdel-ognmil-2026-12-10,0,Matthew Dellavedova,,,0.4400,7067.5000,3170.9570
+2026-12-10T11:15:35Z,aec-atp-cashoo-jiecui-2026-12-10,0,Casey Hoole,,,0.3800,1221.1000,543.0591
+2026-12-10T11:15:35Z,aec-atp-maxjon-yasuch-2026-12-10,0,Maximus Jones,,,0.5500,17434.0000,9197.3767
+2026-12-10T11:15:35Z,aec-atp-maxpur-filpel-2026-12-10,0,Max Purcell,,,0.9000,265.4000,230.9280
+2026-12-10T11:15:35Z,aec-atp-sercon-pavlag-2026-12-10,0,Sergi Perez Contri,,,0.2600,338.0200,99.7756
+2026-12-10T11:15:35Z,aec-atp-felbal-tiaper-2026-12-10,0,Felix Balshaw,,,0.6800,1930.7700,1192.9862
+2026-12-10T11:15:35Z,aec-atp-buvgad-danjon-2026-12-10,0,Buvaysar Gadamauri,,,0.6600,1270.7400,860.5234
+2026-12-10T11:15:35Z,aec-atp-milkar-oskpal-2026-12-11,0,Milos Karol,,,0.6100,1256.1500,701.5300
+2026-12-10T11:15:35Z,aec-atp-ivaiva-petbru-2026-12-11,0,Ivan Ivanov,,,0.4800,2366.0400,1038.4299
+2026-12-10T11:15:35Z,aec-atp-jankum-piebas-2026-12-10,0,Jan Kumstat,,,0.7300,1520.8600,1037.9241
+2026-12-10T11:15:35Z,aec-atp-marlan-fedcin-2026-12-10,0,Martin Landaluce,,,0.5700,997.8500,563.8644
+2026-12-10T11:15:35Z,aec-atp-darbla-joesch-2026-12-10,0,Darwin Blanch,,,0.6700,1132.0600,661.6286
+2026-12-10T11:15:35Z,aec-atp-santav-gonvil-2026-12-10,0,Santiago Rodriguez Taverna,,,0.4100,600.8100,240.3160
+2026-12-10T11:15:35Z,aec-atp-leosto-lorrod-2026-12-11,0,Leonardo Storck,,,0.2900,956.2300,311.0312
+2026-12-10T11:15:35Z,aec-atp-juafic-lucsil-2026-12-11,0,Juan Pablo Ficovich,,,0.2900,3332.1900,1455.9499
+2026-12-10T11:15:35Z,aec-atp-luialv-fraaga-2026-12-10,0,Luis Carlos Alvarez,,,0.7000,1271.7700,878.2390
