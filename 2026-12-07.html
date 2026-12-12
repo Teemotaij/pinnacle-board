@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>Tennis board</title>
+<style>
+:root {
+  --bg: #151a21; --surface: #1d242e; --line: #2b3441; --line-soft: #232b36;
+  --ink: #e4e9ef; --ink-dim: #9aa7b8; --ink-faint: #6b7889; --live: #e0a458;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px;
+       line-height: 1.45; font-feature-settings: "tnum" 1; }
+header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: .8rem 16px;
+         border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+header h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+header .built { margin-left: auto; font: .78rem var(--mono); color: var(--ink-faint); }
+main { padding: 12px 16px 32px; max-width: 900px; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: end; margin-bottom: .8rem; }
+.bar label { display: flex; flex-direction: column; font-size: .72rem; color: var(--ink-dim); gap: .15rem; }
+.bar select, .bar input { font: inherit; font-size: .86rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: .3rem .4rem; max-width: 100%; }
+.bar input { width: 11rem; }
+.bar a { font-size: .86rem; color: var(--ink-dim); padding-bottom: .35rem; }
+.count { font-size: .78rem; color: var(--ink-faint); margin: 0 0 .4rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { font-size: .7rem; font-weight: 500; color: var(--ink-faint); text-align: left; padding: .3rem .3rem;
+     border-bottom: 1px solid var(--line); }
+td { padding: .1rem .3rem .45rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+tr.ev td { padding: .5rem .3rem 0; border-bottom: 0; font-size: .72rem; color: var(--ink-faint); }
+th.n, td.n { text-align: right; font-family: var(--mono); font-size: .82rem; width: 3.6rem; }
+th.when, td.when { width: 4.4rem; }
+td.when .t { font-family: var(--mono); font-size: .86rem; }
+td.when .d, .sc { display: block; font-size: .72rem; color: var(--ink-faint); }
+.win { font-weight: 600; }
+.lose { color: var(--ink-dim); }
+td.n span, td.match .pl { display: block; line-height: 1.45rem; }
+/* One line per player, always, or the prices beside a long name stop sitting level with it. */
+td.match .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st { display: inline-block; font-size: .66rem; padding: 0 .3rem; border-radius: 3px; margin-top: .15rem;
+      border: 1px solid var(--line); color: var(--ink-dim); }
+.st.live { color: var(--live); border-color: var(--live); }
+.mv { color: var(--live); }
+.dash { color: var(--ink-faint); }
+.foot { margin-top: 1.2rem; font-size: .74rem; color: var(--ink-faint); max-width: 40rem; }
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  th.n, td.n { width: 3.1rem; font-size: .76rem; }
+  th.when, td.when { width: 3.6rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tennis board</h1>
+  <span class="built">12 Dec 09:29 PST · built</span>
+</header>
+<main>
+  <div class="bar">
+    <label>Day
+      <select id="day" onchange="location.href = this.value + '.html'"><option value="2026-12-12">2026-12-12</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07" selected>2026-12-07</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-05">2026-12-05</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-29">2026-11-29</option><option value="2026-11-28">2026-11-28</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option><option value="2026-11-24">2026-11-24</option><option value="2026-11-23">2026-11-23</option><option value="2026-11-22">2026-11-22</option><option value="2026-11-21">2026-11-21</option><option value="2026-11-20">2026-11-20</option><option value="2026-11-19">2026-11-19</option><option value="2026-11-18">2026-11-18</option><option value="2026-11-17">2026-11-17</option><option value="2026-11-16">2026-11-16</option><option value="2026-11-15">2026-11-15</option><option value="2026-11-14">2026-11-14</option><option value="2026-11-13">2026-11-13</option></select>
+    </label>
+    <a href="index.html">Today</a>
+    <label>Tour
+      <select id="tour">
+        <option value="">Men &amp; women</option><option value="ATP">ATP</option></select>
+    </label>
+    <label>Tournament
+      <select id="event">
+        <option value="">All</option><option value="Copenhagen Challenger">Copenhagen Challenger</option><option value="La Paz 1 Challenger">La Paz 1 Challenger</option><option value="Monastir 3 Challenger">Monastir 3 Challenger</option><option value="Nonthaburi 3 Challenger">Nonthaburi 3 Challenger</option><option value="Rio De Janeiro Challenger">Rio De Janeiro Challenger</option><option value="Trnava 2 Challenger">Trnava 2 Challenger</option></select>
+    </label>
+    <label>Search
+      <input id="q" type="search" placeholder="player or event" autocomplete="off">
+    </label>
+  </div>
+  <p class="count"><span id="n">56</span> matches</p>
+  
+  <table>
+    <thead><tr>
+      <th class="when">Time</th><th>Match</th>
+      <th class="n">Open</th><th class="n">Now</th><th class="n">Close</th>
+    </tr></thead>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="thijs boogaard maximus jones nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">00:20</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Thijs Boogaard</span>
+          <span class="pl win">Maximus Jones</span><span class="sc">6-7(2) 6-0 6-4</span>
+        </td>
+        <td class="n"><span>0.453</span><span>0.547</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.455</span><span>0.545</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="pierre delage james van herzeele nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">00:30</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Pierre Delage</span>
+          <span class="pl lose">James Van Herzeele</span><span class="sc">6-1 6-4</span>
+        </td>
+        <td class="n"><span>0.662</span><span>0.338</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.650</span><span>0.350</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="alec deckers nikola slavic copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">01:14</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Alec Deckers</span>
+          <span class="pl lose">Nikola Slavic</span><span class="sc">6-2 6-7(7) 6-3</span>
+        </td>
+        <td class="n"><span>0.693</span><span>0.307</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.690</span><span>0.310</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="arthur cazaux tanguy genier copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">01:16</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Arthur Cazaux</span>
+          <span class="pl lose">Tanguy Genier</span><span class="sc">6-1 6-3</span>
+        </td>
+        <td class="n"><span>0.966</span><span>0.034</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.966</span><span>0.034</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="oleksandr ovcharenko amir omarkhanov monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">02:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Oleksandr Ovcharenko</span>
+          <span class="pl lose">Amir Omarkhanov</span><span class="sc">6-2 6-2</span>
+        </td>
+        <td class="n"><span>0.807</span><span>0.193</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.749</span><span>0.251</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="nino ehrenschneider iiro vasa trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">02:15</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Nino Ehrenschneider</span>
+          <span class="pl lose">Iiro Vasa</span><span class="sc">6-3 7-5</span>
+        </td>
+        <td class="n"><span>0.612</span><span>0.388</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.606</span><span>0.394</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="janos fekete michal krajci trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">02:16</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Janos Fekete</span>
+          <span class="pl win">Michal Krajci</span><span class="sc">7-5 6-3</span>
+        </td>
+        <td class="n"><span>0.193</span><span>0.807</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.180</span><span>0.820</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="hunter heck rares teodor pieleanu copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">02:45</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Hunter Heck</span>
+          <span class="pl win">Rares Teodor Pieleanu</span><span class="sc">7-5 7-5</span>
+        </td>
+        <td class="n"><span>0.556</span><span>0.444</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.600</span><span>0.400</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="oliver okonkwo joshua charlton copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">03:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Oliver Okonkwo</span>
+          <span class="pl lose">Joshua Charlton</span><span class="sc">6-2 3-6 7-5</span>
+        </td>
+        <td class="n"><span>0.622</span><span>0.378</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.621</span><span>0.379</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="giorgio tabacco grigory shebekin monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">03:01</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Giorgio Tabacco</span>
+          <span class="pl lose">Grigory Shebekin</span><span class="sc">6-4 3-0 ret.</span>
+        </td>
+        <td class="n"><span>0.843</span><span>0.157</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.843</span><span>0.157</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="lorenzo carboni toufik sahtali monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">03:01</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Lorenzo Carboni</span>
+          <span class="pl lose">Toufik Sahtali</span><span class="sc">6-2 6-3</span>
+        </td>
+        <td class="n"><span>0.768</span><span>0.232</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.774</span><span>0.226</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="john sperle michael vrbensky trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">John Sperle</span>
+          <span class="pl lose">Michael Vrbensky</span><span class="sc">6-2 6-4</span>
+        </td>
+        <td class="n"><span>0.193</span><span>0.807</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.193</span><span>0.807</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="oskari paldanius aidan mchugh trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:30</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Oskari Paldanius</span>
+          <span class="pl lose">Aidan Mchugh</span><span class="sc">6-4 3-6 7-6(3)</span>
+        </td>
+        <td class="n"><span>0.516</span><span>0.484</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.476</span><span>0.524</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="filip pieczonka joshua sheehy copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Filip Pieczonka</span>
+          <span class="pl lose">Joshua Sheehy</span><span class="sc">6-2 6-3</span>
+        </td>
+        <td class="n"><span>0.710</span><span>0.290</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.714</span><span>0.286</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="daniel jade stefano d&#39;agostino monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Daniel Jade</span>
+          <span class="pl lose">Stefano D&#39;Agostino</span><span class="sc">6-4 6-1</span>
+        </td>
+        <td class="n"><span>0.798</span><span>0.202</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.806</span><span>0.194</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="federico iannaccone alberto barroso campos monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Federico Iannaccone</span>
+          <span class="pl win">Alberto Barroso Campos</span><span class="sc">6-3 5-7 6-4</span>
+        </td>
+        <td class="n"><span>0.668</span><span>0.332</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.668</span><span>0.332</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="luca potenza billy blaydes monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Luca Potenza</span>
+          <span class="pl lose">Billy Blaydes</span><span class="sc">7-6(3) 7-5</span>
+        </td>
+        <td class="n"><span>0.765</span><span>0.235</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.766</span><span>0.234</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="tomas martinez valentino grippo rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Tomas Martinez</span>
+          <span class="pl lose">Valentino Grippo</span><span class="sc">6-3 6-2</span>
+        </td>
+        <td class="n"><span>0.783</span><span>0.217</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.783</span><span>0.217</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="jelle sels lorenzo rottoli trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:04</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Jelle Sels</span>
+          <span class="pl lose">Lorenzo Rottoli</span><span class="sc">6-1 6-3</span>
+        </td>
+        <td class="n"><span>0.535</span><span>0.465</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.544</span><span>0.456</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="bruno malacarne federico aguilar cardozo rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:14</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Bruno Malacarne</span>
+          <span class="pl win">Federico Aguilar Cardozo</span><span class="sc">6-1 6-1</span>
+        </td>
+        <td class="n"><span>0.073</span><span>0.927</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.071</span><span>0.929</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="fermin tenti tsz fu wong rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:14</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Fermin Tenti</span>
+          <span class="pl lose">Tsz Fu Wong</span><span class="sc">6-3 6-4</span>
+        </td>
+        <td class="n"><span>0.818</span><span>0.182</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.836</span><span>0.164</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="victor hugo remondy pagotto marcelo zormann rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:14</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Victor Hugo Remondy Pagotto</span>
+          <span class="pl lose">Marcelo Zormann</span><span class="sc">6-2 6-2</span>
+        </td>
+        <td class="n"><span>0.610</span><span>0.390</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.717</span><span>0.283</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="alastair gray milos karol trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:29</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Alastair Gray</span>
+          <span class="pl win">Milos Karol</span><span class="sc">7-5 6-3</span>
+        </td>
+        <td class="n"><span>0.532</span><span>0.468</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.528</span><span>0.472</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="romain faucon pavel lagutin monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">05:35</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Romain Faucon</span>
+          <span class="pl win">Pavel Lagutin</span><span class="sc">6-2 6-1</span>
+        </td>
+        <td class="n"><span>0.159</span><span>0.841</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.169</span><span>0.831</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="zangar nurlanuly jacopo berrettini monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Zangar Nurlanuly</span>
+          <span class="pl win">Jacopo Berrettini</span><span class="sc">6-3 6-7(5) 6-4</span>
+        </td>
+        <td class="n"><span>0.210</span><span>0.790</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.221</span><span>0.779</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="matisse bobichon daniel rincon copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:19</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Matisse Bobichon</span>
+          <span class="pl win">Daniel Rincon</span><span class="sc">7-6(4) 6-4</span>
+        </td>
+        <td class="n"><span>0.307</span><span>0.693</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.259</span><span>0.741</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="enrique bogo julian cundom rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:33</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Enrique Bogo</span>
+          <span class="pl win">Julian Cundom</span><span class="sc">1-6 6-3 6-1</span>
+        </td>
+        <td class="n"><span>0.137</span><span>0.863</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.151</span><span>0.849</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="filip jeff planinsek daniel siniakov trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:34</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Filip Jeff Planinsek</span>
+          <span class="pl win">Daniel Siniakov</span><span class="sc">7-6(6) 6-0</span>
+        </td>
+        <td class="n"><span>0.372</span><span>0.628</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.388</span><span>0.612</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="petr bar biryukov semen pankin monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:56</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Petr Bar Biryukov</span>
+          <span class="pl win">Semen Pankin</span><span class="sc">6-4 6-3</span>
+        </td>
+        <td class="n"><span>0.528</span><span>0.472</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.504</span><span>0.496</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="eric martins victor braga rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">07:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Eric Martins</span>
+          <span class="pl lose">Victor Braga</span><span class="sc">6-1 6-1</span>
+        </td>
+        <td class="n"><span>0.352</span><span>0.648</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.253</span><span>0.747</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="lorenzo gagliardo gabriel schenekenberg rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">07:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Lorenzo Gagliardo</span>
+          <span class="pl lose">Gabriel Schenekenberg</span><span class="sc">7-5 6-2</span>
+        </td>
+        <td class="n"><span>0.912</span><span>0.088</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.938</span><span>0.062</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="adhithya ganesan pedro liborio la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">07:10</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Adhithya Ganesan</span>
+          <span class="pl lose">Pedro Liborio</span><span class="sc">6-3 6-7(3) 6-4</span>
+        </td>
+        <td class="n"><span>0.700</span><span>0.300</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.735</span><span>0.265</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="victor bini andres urrea la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">07:16</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Victor Bini</span>
+          <span class="pl lose">Andres Urrea</span><span class="sc">4-6 6-3 6-3</span>
+        </td>
+        <td class="n"><span>0.601</span><span>0.399</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.631</span><span>0.369</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="felipe de dios brandon perez la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">08:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Felipe De Dios</span>
+          <span class="pl win">Brandon Perez</span><span class="sc">6-3 6-4</span>
+        </td>
+        <td class="n"><span>0.570</span><span>0.430</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.583</span><span>0.417</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="lewie lane leonardo rossi copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">08:18</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Lewie Lane</span>
+          <span class="pl win">Leonardo Rossi</span><span class="sc">6-7(3) 6-3 7-6(4)</span>
+        </td>
+        <td class="n"><span>0.278</span><span>0.722</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.303</span><span>0.697</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="joao victor couto loureiro henrique ortenblad nogueira rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">08:50</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Joao Victor Couto Loureiro</span>
+          <span class="pl lose">Henrique Ortenblad Nogueira</span><span class="sc">6-2 6-7(6) 6-3</span>
+        </td>
+        <td class="n"><span>0.942</span><span>0.058</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.945</span><span>0.055</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="preston brown guillermo tunas la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">09:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Preston Brown</span>
+          <span class="pl lose">Guillermo Tunas</span><span class="sc">7-6(5) 6-2</span>
+        </td>
+        <td class="n"><span>0.902</span><span>0.098</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.917</span><span>0.083</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="joao victor couto loureiro enzo camargo lima rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">09:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Joao Victor Couto Loureiro</span>
+          <span class="pl lose">Enzo Camargo Lima</span><span class="sc">6-2 6-1</span>
+        </td>
+        <td class="n"><span>0.872</span><span>0.128</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.864</span><span>0.136</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="benjamin willwerth tiago pereira monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">09:45</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Benjamin Willwerth</span>
+          <span class="pl win">Tiago Pereira</span><span class="sc">6-3 6-2</span>
+        </td>
+        <td class="n"><span>0.290</span><span>0.710</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.297</span><span>0.703</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="gray voelzke manuel mouilleron salvo la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">09:55</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Gray Voelzke</span>
+          <span class="pl lose">Manuel Mouilleron Salvo</span><span class="sc">6-4 6-4</span>
+        </td>
+        <td class="n"><span>0.343</span><span>0.657</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.352</span><span>0.648</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="stefan cooper nicolas hollender la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">10:04</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Stefan Cooper</span>
+          <span class="pl win">Nicolas Hollender</span><span class="sc">6-7(2) 7-6(5) 6-4</span>
+        </td>
+        <td class="n"><span>0.479</span><span>0.521</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.434</span><span>0.566</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="anton shepp carl emil overbeck copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">11:00</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Anton Shepp</span>
+          <span class="pl win">Carl Emil Overbeck</span><span class="sc">7-5 7-5</span>
+        </td>
+        <td class="n"><span>0.350</span><span>0.650</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.340</span><span>0.660</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="luis carlos alvarez radu david turcanu la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">12:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Luis Carlos Alvarez</span>
+          <span class="pl lose">Radu David Turcanu</span><span class="sc">6-2 6-2</span>
+        </td>
+        <td class="n"><span>0.648</span><span>0.352</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.655</span><span>0.345</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="matteo covato andrey chepelev la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">12:54</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Matteo Covato</span>
+          <span class="pl lose">Andrey Chepelev</span><span class="sc">6-3 6-3</span>
+        </td>
+        <td class="n"><span>0.184</span><span>0.816</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.239</span><span>0.761</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="samuel heredia juan sebastian osorio la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">13:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Samuel Heredia</span>
+          <span class="pl win">Juan Sebastian Osorio</span><span class="sc">6-4 5-7 6-3</span>
+        </td>
+        <td class="n"><span>0.599</span><span>0.401</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.599</span><span>0.401</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="victor hugo remondy pagotto julian cundom rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">14:30</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Victor Hugo Remondy Pagotto</span>
+          <span class="pl win">Julian Cundom</span><span class="sc">5-7 6-4 6-3</span>
+        </td>
+        <td class="n"><span>0.608</span><span>0.392</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.629</span><span>0.371</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="lorenzo joaquin rodriguez federico coria rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">15:55</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Lorenzo Joaquin Rodriguez</span>
+          <span class="pl lose">Federico Coria</span><span class="sc">4-6 6-3 6-1</span>
+        </td>
+        <td class="n"><span>0.365</span><span>0.635</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.376</span><span>0.624</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="miguel damas pedro sakamoto rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st live">started</span></td>
+        <td class="match">
+          <span class="pl">Miguel Damas</span>
+          <span class="pl">Pedro Sakamoto</span>
+        </td>
+        <td class="n"><span>0.565</span><span>0.435</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.545</span><span>0.455</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="hiroki moriya florent bax nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">19:14</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Hiroki Moriya</span>
+          <span class="pl win">Florent Bax</span><span class="sc">6-3 5-7 6-6</span>
+        </td>
+        <td class="n"><span>0.580</span><span>0.420</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.562</span><span>0.438</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="jake delaney seongchan hong nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">20:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Jake Delaney</span>
+          <span class="pl win">Seongchan Hong</span><span class="sc">6-4 4-6 6-1</span>
+        </td>
+        <td class="n"><span>0.255</span><span>0.745</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.257</span><span>0.743</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="matthew dellavedova amit vales nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">20:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Matthew Dellavedova</span>
+          <span class="pl lose">Amit Vales</span><span class="sc">6-2 7-5</span>
+        </td>
+        <td class="n"><span>0.706</span><span>0.294</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.709</span><span>0.291</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="max purcell james kent trotter nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">21:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Max Purcell</span>
+          <span class="pl lose">James Kent Trotter</span><span class="sc">6-4 7-6(3)</span>
+        </td>
+        <td class="n"><span>0.723</span><span>0.277</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.687</span><span>0.313</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="spencer johnson marat sharipov nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">21:10</span><span class="mv">*</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Spencer Johnson</span>
+          <span class="pl win">Marat Sharipov</span><span class="sc">7-6(2) 6-4</span>
+        </td>
+        <td class="n"><span>0.394</span><span>0.606</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.389</span><span>0.611</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="yaroslav demin josip simundza nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">22:01</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Yaroslav Demin</span>
+          <span class="pl lose">Josip Simundza</span><span class="sc">3-6 7-5 7-6(5)</span>
+        </td>
+        <td class="n"><span>0.662</span><span>0.338</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.631</span><span>0.369</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="s d prajwal dev jie cui nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">23:00</span>
+          <span class="d">Mon 07 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">S D Prajwal Dev</span>
+          <span class="pl win">Jie Cui</span><span class="sc">6-2 7-6(3)</span>
+        </td>
+        <td class="n"><span>0.124</span><span>0.876</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.123</span><span>0.877</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="tai sach casey hoole nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">01:13</span><span class="mv">*</span>
+          <span class="d">Tue 08 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Tai Sach</span>
+          <span class="pl win">Casey Hoole</span><span class="sc">6-1 3-6 6-4</span>
+        </td>
+        <td class="n"><span>0.336</span><span>0.664</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.377</span><span>0.623</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p class="foot">Prices are implied probabilities with the margin removed, first player on top. Open is the
+    opening line; Now is Pinnacle at build time (tap for the American price); Close is the last pre-match price.
+    Times are PST; an asterisk marks a match Pinnacle has moved later.</p>
+</main>
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody.m'));
+  var tour = document.getElementById('tour'), ev = document.getElementById('event'),
+      q = document.getElementById('q'), n = document.getElementById('n');
+  if (!tour) return;
+  function fold(s) { return (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function apply() {
+    var t = tour.value, e = ev.value, terms = fold(q.value).split(/\s+/).filter(Boolean), shown = 0;
+    rows.forEach(function (r) {
+      var ok = (!t || r.getAttribute('data-tour') === t) && (!e || r.getAttribute('data-event') === e);
+      if (ok) { var hay = r.getAttribute('data-q'); ok = terms.every(function (w) { return hay.indexOf(w) >= 0; }); }
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    n.textContent = shown;
+  }
+  tour.addEventListener('change', apply); ev.addEventListener('change', apply); q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

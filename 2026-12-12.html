@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>Tennis board</title>
+<style>
+:root {
+  --bg: #151a21; --surface: #1d242e; --line: #2b3441; --line-soft: #232b36;
+  --ink: #e4e9ef; --ink-dim: #9aa7b8; --ink-faint: #6b7889; --live: #e0a458;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px;
+       line-height: 1.45; font-feature-settings: "tnum" 1; }
+header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: .8rem 16px;
+         border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+header h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+header .built { margin-left: auto; font: .78rem var(--mono); color: var(--ink-faint); }
+main { padding: 12px 16px 32px; max-width: 900px; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: end; margin-bottom: .8rem; }
+.bar label { display: flex; flex-direction: column; font-size: .72rem; color: var(--ink-dim); gap: .15rem; }
+.bar select, .bar input { font: inherit; font-size: .86rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: .3rem .4rem; max-width: 100%; }
+.bar input { width: 11rem; }
+.bar a { font-size: .86rem; color: var(--ink-dim); padding-bottom: .35rem; }
+.count { font-size: .78rem; color: var(--ink-faint); margin: 0 0 .4rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { font-size: .7rem; font-weight: 500; color: var(--ink-faint); text-align: left; padding: .3rem .3rem;
+     border-bottom: 1px solid var(--line); }
+td { padding: .1rem .3rem .45rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+tr.ev td { padding: .5rem .3rem 0; border-bottom: 0; font-size: .72rem; color: var(--ink-faint); }
+th.n, td.n { text-align: right; font-family: var(--mono); font-size: .82rem; width: 3.6rem; }
+th.when, td.when { width: 4.4rem; }
+td.when .t { font-family: var(--mono); font-size: .86rem; }
+td.when .d, .sc { display: block; font-size: .72rem; color: var(--ink-faint); }
+.win { font-weight: 600; }
+.lose { color: var(--ink-dim); }
+td.n span, td.match .pl { display: block; line-height: 1.45rem; }
+/* One line per player, always, or the prices beside a long name stop sitting level with it. */
+td.match .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st { display: inline-block; font-size: .66rem; padding: 0 .3rem; border-radius: 3px; margin-top: .15rem;
+      border: 1px solid var(--line); color: var(--ink-dim); }
+.st.live { color: var(--live); border-color: var(--live); }
+.mv { color: var(--live); }
+.dash { color: var(--ink-faint); }
+.foot { margin-top: 1.2rem; font-size: .74rem; color: var(--ink-faint); max-width: 40rem; }
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  th.n, td.n { width: 3.1rem; font-size: .76rem; }
+  th.when, td.when { width: 3.6rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tennis board</h1>
+  <span class="built">12 Dec 09:29 PST · built</span>
+</header>
+<main>
+  <div class="bar">
+    <label>Day
+      <select id="day" onchange="location.href = this.value + '.html'"><option value="2026-12-12" selected>2026-12-12</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07">2026-12-07</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-05">2026-12-05</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-29">2026-11-29</option><option value="2026-11-28">2026-11-28</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option><option value="2026-11-24">2026-11-24</option><option value="2026-11-23">2026-11-23</option><option value="2026-11-22">2026-11-22</option><option value="2026-11-21">2026-11-21</option><option value="2026-11-20">2026-11-20</option><option value="2026-11-19">2026-11-19</option><option value="2026-11-18">2026-11-18</option><option value="2026-11-17">2026-11-17</option><option value="2026-11-16">2026-11-16</option><option value="2026-11-15">2026-11-15</option><option value="2026-11-14">2026-11-14</option><option value="2026-11-13">2026-11-13</option></select>
+    </label>
+    
+    <label>Tour
+      <select id="tour">
+        <option value="">Men &amp; women</option><option value="ATP">ATP</option></select>
+    </label>
+    <label>Tournament
+      <select id="event">
+        <option value="">All</option><option value="Copenhagen Challenger">Copenhagen Challenger</option><option value="La Paz 1 Challenger">La Paz 1 Challenger</option><option value="Monastir 3 Challenger">Monastir 3 Challenger</option><option value="Next Gen ATP Finals - Reggio Calabria">Next Gen ATP Finals - Reggio Calabria</option><option value="Nonthaburi 3 Challenger">Nonthaburi 3 Challenger</option><option value="Rio De Janeiro Challenger">Rio De Janeiro Challenger</option><option value="Trnava 2 Challenger">Trnava 2 Challenger</option></select>
+    </label>
+    <label>Search
+      <input id="q" type="search" placeholder="player or event" autocomplete="off">
+    </label>
+  </div>
+  <p class="count"><span id="n">13</span> matches</p>
+  
+  <table>
+    <thead><tr>
+      <th class="when">Time</th><th>Match</th>
+      <th class="n">Open</th><th class="n">Now</th><th class="n">Close</th>
+    </tr></thead>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="karim bennani roberto carballes baena monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">02:15</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Karim Bennani</span>
+          <span class="pl win">Roberto Carballes Baena</span><span class="sc">6-2 6-2</span>
+        </td>
+        <td class="n"><span>0.391</span><span>0.609</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.381</span><span>0.619</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="ivan ivanov milos karol trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">03:00</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Ivan Ivanov</span>
+          <span class="pl win">Milos Karol</span><span class="sc">6-2 4-6 6-2</span>
+        </td>
+        <td class="n"><span>0.396</span><span>0.604</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.428</span><span>0.572</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="daniel rincon johannus monday copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:00</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Daniel Rincon</span>
+          <span class="pl win">Johannus Monday</span><span class="sc">6-7(3) 6-2 7-6(4)</span>
+        </td>
+        <td class="n"><span>0.538</span><span>0.462</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.583</span><span>0.417</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Monastir 3 Challenger" data-q="felix balshaw pavel lagutin monastir 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Monastir 3 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:00</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Felix Balshaw</span>
+          <span class="pl lose">Pavel Lagutin</span><span class="sc">6-4 7-6(3)</span>
+        </td>
+        <td class="n"><span>0.613</span><span>0.387</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.641</span><span>0.359</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Trnava 2 Challenger" data-q="max wiskandt lui maxted trnava 2 challenger">
+      <tr class="ev"><td colspan="5"><span>Trnava 2 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:20</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Max Wiskandt</span>
+          <span class="pl win">Lui Maxted</span><span class="sc">6-3 6-2</span>
+        </td>
+        <td class="n"><span>0.269</span><span>0.731</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.248</span><span>0.752</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="gonzalo villanueva federico agustin gomez rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:12</span><span class="mv">*</span>
+          <span class="d">Sat 12 Dec</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Gonzalo Villanueva</span>
+          <span class="pl lose">Federico Agustin Gomez</span><span class="sc">6-3 2-0 ret.</span>
+        </td>
+        <td class="n"><span>0.426</span><span>0.574</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.435</span><span>0.565</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Copenhagen Challenger" data-q="arthur cazaux buvaysar gadamauri copenhagen challenger">
+      <tr class="ev"><td colspan="5"><span>Copenhagen Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">06:43</span>
+          <span class="d">Sat 12 Dec</span><span class="st live">started</span></td>
+        <td class="match">
+          <span class="pl">Arthur Cazaux</span>
+          <span class="pl">Buvaysar Gadamauri</span>
+        </td>
+        <td class="n"><span>0.865</span><span>0.135</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.851</span><span>0.149</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Rio De Janeiro Challenger" data-q="oriol roca batalla leonardo storck franca rio de janeiro challenger">
+      <tr class="ev"><td colspan="5"><span>Rio De Janeiro Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">07:42</span><span class="mv">*</span>
+          <span class="d">Sat 12 Dec</span><span class="st live">started</span></td>
+        <td class="match">
+          <span class="pl">Oriol Roca Batalla</span>
+          <span class="pl">Leonardo Storck Franca</span>
+        </td>
+        <td class="n"><span>0.759</span><span>0.241</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.776</span><span>0.224</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="mateus alves luis carlos alvarez la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">08:00</span>
+          <span class="d">Sat 12 Dec</span><span class="st live">started</span></td>
+        <td class="match">
+          <span class="pl">Mateus Alves</span>
+          <span class="pl">Luis Carlos Alvarez</span>
+        </td>
+        <td class="n"><span>0.309</span><span>0.691</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.257</span><span>0.743</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Next Gen ATP Finals - Reggio Calabria" data-q="martin landaluce rei sakamoto next gen atp finals - reggio calabria">
+      <tr class="ev"><td colspan="5"><span>Next Gen ATP Finals - Reggio Calabria</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">10:00</span>
+          <span class="d">Sat 12 Dec</span></td>
+        <td class="match">
+          <span class="pl">Martin Landaluce</span>
+          <span class="pl">Rei Sakamoto</span>
+        </td>
+        <td class="n"><span>0.568</span><span>0.432</span>
+        </td>
+        <td class="n"><span title="-256">0.704</span><span title="+222">0.296</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="La Paz 1 Challenger" data-q="lucas andrade da silva luciano emanuel ambrogi la paz 1 challenger">
+      <tr class="ev"><td colspan="5"><span>La Paz 1 Challenger</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">10:30</span><span class="mv">*</span>
+          <span class="d">Sat 12 Dec</span></td>
+        <td class="match">
+          <span class="pl">Lucas Andrade Da Silva</span>
+          <span class="pl">Luciano Emanuel Ambrogi</span>
+        </td>
+        <td class="n"><span>0.598</span><span>0.402</span>
+        </td>
+        <td class="n"><span title="-155">0.591</span><span title="+135">0.409</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Next Gen ATP Finals - Reggio Calabria" data-q="jan kumstat darwin blanch next gen atp finals - reggio calabria">
+      <tr class="ev"><td colspan="5"><span>Next Gen ATP Finals - Reggio Calabria</span> · <span>SF</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">11:30</span>
+          <span class="d">Sat 12 Dec</span></td>
+        <td class="match">
+          <span class="pl">Jan Kumstat</span>
+          <span class="pl">Darwin Blanch</span>
+        </td>
+        <td class="n"><span>0.640</span><span>0.360</span>
+        </td>
+        <td class="n"><span title="-318">0.746</span><span title="+272">0.254</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Nonthaburi 3 Challenger" data-q="matthew dellavedova max purcell nonthaburi 3 challenger">
+      <tr class="ev"><td colspan="5"><span>Nonthaburi 3 Challenger</span> · <span>F</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">20:00</span>
+          <span class="d">Sat 12 Dec</span></td>
+        <td class="match">
+          <span class="pl">Matthew Dellavedova</span>
+          <span class="pl">Max Purcell</span>
+        </td>
+        <td class="n"><span>0.301</span><span>0.699</span>
+        </td>
+        <td class="n"><span title="+280">0.243</span><span title="-345">0.757</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p class="foot">Prices are implied probabilities with the margin removed, first player on top. Open is the
+    opening line; Now is Pinnacle at build time (tap for the American price); Close is the last pre-match price.
+    Times are PST; an asterisk marks a match Pinnacle has moved later.</p>
+</main>
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody.m'));
+  var tour = document.getElementById('tour'), ev = document.getElementById('event'),
+      q = document.getElementById('q'), n = document.getElementById('n');
+  if (!tour) return;
+  function fold(s) { return (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function apply() {
+    var t = tour.value, e = ev.value, terms = fold(q.value).split(/\s+/).filter(Boolean), shown = 0;
+    rows.forEach(function (r) {
+      var ok = (!t || r.getAttribute('data-tour') === t) && (!e || r.getAttribute('data-event') === e);
+      if (ok) { var hay = r.getAttribute('data-q'); ok = terms.every(function (w) { return hay.indexOf(w) >= 0; }); }
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    n.textContent = shown;
+  }
+  tour.addEventListener('change', apply); ev.addEventListener('change', apply); q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
