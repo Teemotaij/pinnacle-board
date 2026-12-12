@@ -1,0 +1,3 @@
+trade_id,take_id,ts,logged,event_id,market_id,pair,maker_side,maker_name,maker_price,taker_side,taker_price,qty,usd,taker_usd,pin_novig,pin_src,h_to_start,in_play
+01a26793-a245-7c51-9038-a4f6af891c99,01a26793-a245-7c51-9038-a5035e743c84,2026-12-12T00:07:38Z,2026-12-12T00:12:32Z,01a2657c-e1c4-7f91-be81-f1af3b9ef39f,01a265cf-3cbe-7253-9899-92665cf3bda3,baena|r|bennani|k,2,K. Bennani,0.38,1,0.62,1594,6.06,9.88,0.38689559499948684,close,9.873,0
+01a2678d-44a0-7e31-b0c6-49e0f5dff2d9,01a2678d-44a0-7e31-b0c6-49f359a1e2bc,2026-12-12T00:00:41Z,2026-12-12T00:12:32Z,01a265ea-b036-7330-8ee2-36d95520c433,01a26621-b8db-7bb1-99c7-6cf22870802f,monday|j|rincon|d,1,J. Monday,0.475,2,0.525,2400,11.4,12.6,0.4735396981990836,close,11.489,0
