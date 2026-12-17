@@ -1,0 +1,3 @@
+trade_id,take_id,ts,logged,event_id,market_id,pair,maker_side,maker_name,maker_price,taker_side,taker_price,qty,usd,taker_usd,pin_novig,pin_src,h_to_start,in_play
+01a2815e-4add-7c81-a521-a46d71a91b74,01a2815e-4add-7c81-a521-a47144b34a06,2026-12-17T00:19:30Z,2026-12-17T00:20:42Z,01a2795f-5f19-7052-88ff-967a499b3eab,01a279b1-fb17-7692-8564-26e35fabfa78,matsuoka|h|purcell|m,1,H. Matsuoka,0.265,2,0.735,1919,5.09,14.1,0.26264758960730944,close,3.675,0
+01a28154-b9a3-7270-bd50-074bc4439f9b,01a28154-b9a3-7270-bd50-075ae4924c0b,2026-12-17T00:09:03Z,2026-12-17T00:20:42Z,01a27a56-9f2f-7581-ad0c-a85447e0fd88,01a27a56-9f6f-75e0-b24f-86f7cc780156,harris|b|milic|o,2,O. Milic,0.465,1,0.535,1843,8.57,9.86,0.47598450736712633,tick,5.016,0
