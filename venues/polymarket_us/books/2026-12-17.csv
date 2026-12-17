@@ -1712,3 +1712,31 @@ seen_at,market_id,live,outcome1,bids,offers,last,shares_traded,usd_traded
 2026-12-17T11:06:10Z,aec-wta-ekaale-miaris-2026-12-17,0,Ekaterina Alexandrova,0.9100:494.09|0.9000:610.47|0.8900:2860.96|0.8800:748|0.8700:46.76|0.8600:46,0.9200:1067.18|0.9300:1133.15|0.9400:4633.66|0.9500:549|0.9600:885|0.9700:861,0.9100,552.0700,505.6189
 2026-12-17T11:06:10Z,aec-wta-alitub-sartor-2026-12-17,0,Alice Tubello,0.5100:901.89|0.5000:1185.82|0.4900:3740.81|0.4800:286|0.4300:500|0.4200:500,0.5200:683.98|0.5300:7568.97|0.5400:535|0.5500:1490|0.5600:35|0.5800:500,0.5100,5009.6700,2401.0125
 2026-12-17T11:06:10Z,aec-wta-lispig-gremin-2026-12-18,0,Lisa Pigato,0.2500:139.28|0.2400:1177|0.2300:682|0.2200:553|0.1900:500|0.1800:500,0.2600:365|0.2700:500|0.2800:51|0.2900:753|0.3700:39|0.4600:18,0.2500,2214.0000,624.4512
+2026-12-17T11:15:02Z,aec-atp-juamar-aledec-2026-12-17,1,Juan Martin,,,0.3600,9106.3500,3223.4262
+2026-12-17T11:15:02Z,aec-atp-stetra-olibon-2026-12-17,0,Stefano Travaglia,,,0.7200,2459.1900,1637.8133
+2026-12-17T11:15:02Z,aec-atp-santav-fedcar-2026-12-16,0,Santiago Rodriguez Taverna,,,0.6800,6514.7700,4104.1403
+2026-12-17T11:15:02Z,aec-atp-fradam-thicig-2026-12-17,0,Francisco Fontes D'Amorim,,,0.2500,2196.5500,708.2179
+2026-12-17T11:15:02Z,aec-atp-gonvil-sanfue-2026-12-17,0,Gonzalo Villanueva,,,0.8400,1551.5900,1229.0725
+2026-12-17T11:15:02Z,aec-atp-vlaorl-nickic-2026-12-16,0,Vladyslav Orlov,,,0.2000,1521.6800,411.1773
+2026-12-17T11:15:02Z,aec-atp-oribat-pedcha-2026-12-17,0,Oriol Roca Batalla,,,0.9400,1922.4500,1743.5152
+2026-12-17T11:15:02Z,aec-atp-frarib-edurib-2026-12-17,0,Franco Ribero,,,0.1200,494.9200,74.7044
+2026-12-17T11:15:02Z,aec-atp-braper-matalv-2026-12-17,0,Brandon Perez,,,0.0900,160.7700,16.5428
+2026-12-17T11:15:02Z,aec-atp-valabo-serher-2026-12-17,0,Valerio Aboian,,,0.8600,3606.2200,2526.0432
+2026-12-17T11:15:02Z,aec-atp-lorrod-alvmez-2026-12-16,0,Lorenzo Joaquin Rodriguez,,,0.4700,9738.7200,4684.2073
+2026-12-17T11:15:02Z,aec-atp-aleher-juaoso-2026-12-17,0,Alex Hernandez,,,0.6300,1118.9900,716.9646
+2026-12-17T11:15:02Z,aec-atp-adhgan-alamag-2026-12-17,0,Adhithya Ganesan,,,0.3000,409.1300,129.3090
+2026-12-17T11:15:02Z,aec-atp-peddia-gabsch-2026-12-17,0,Pedro Boscardin Dias,,,0.9300,3649.0300,3149.2126
+2026-12-17T11:15:02Z,aec-atp-robstr-jamtro-2026-12-16,0,Robert Strombachs,,,0.4200,6045.4700,2602.9970
+2026-12-17T11:15:02Z,aec-atp-haymat-hirmor-2026-12-17,0,Hayato Matsuoka,,,0.6900,758.4100,485.1190
+2026-12-17T11:15:02Z,aec-atp-luccas-marsha-2026-12-17,0,Luca Castelnuovo,,,0.1900,1200.4700,299.9879
+2026-12-17T11:15:02Z,aec-atp-ognmil-jiecui-2026-12-17,0,Ognjen Milic,,,,0.0000,0.0000
+2026-12-17T11:15:02Z,aec-atp-svygul-buvgad-2026-12-18,0,Svyatoslav Gulin,,,0.4400,4606.6000,2555.0964
+2026-12-17T11:15:02Z,aec-atp-giotab-danrin-2026-12-18,0,Giorgio Tabacco,,,,0.0000,0.0000
+2026-12-17T11:15:02Z,aec-atp-brufer-lucamb-2026-12-17,0,Bruno Fernandez,,,0.2300,445.0000,111.3844
+2026-12-17T11:15:02Z,aec-atp-juafic-luialv-2026-12-18,0,Juan Pablo Ficovich,,,0.3100,4714.5700,1564.4989
+2026-12-17T11:15:02Z,aec-wta-shuzha-venval-2026-12-17,1,Shuai Zhang,,,0.8100,17852.1700,13422.2164
+2026-12-17T11:15:02Z,aec-wta-anekuc-jenlim-2026-12-16,0,Aneta Kucmova,,,0.3600,7278.9400,3273.2503
+2026-12-17T11:15:02Z,aec-wta-jespon-annfri-2026-12-17,0,Jessika Ponchet,,,0.5700,13315.9400,7481.5842
+2026-12-17T11:15:02Z,aec-wta-ekaale-miaris-2026-12-17,0,Ekaterina Alexandrova,,,0.9100,552.0700,505.6189
+2026-12-17T11:15:02Z,aec-wta-alitub-sartor-2026-12-17,0,Alice Tubello,,,0.5100,5009.6700,2401.0125
+2026-12-17T11:15:02Z,aec-wta-lispig-gremin-2026-12-18,0,Lisa Pigato,,,0.2500,2214.0000,624.4512
