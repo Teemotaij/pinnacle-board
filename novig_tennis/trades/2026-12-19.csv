@@ -1,0 +1,2 @@
+trade_id,take_id,ts,logged,event_id,market_id,pair,maker_side,maker_name,maker_price,taker_side,taker_price,qty,usd,taker_usd,pin_novig,pin_src,h_to_start,in_play
+01a28bbe-b8a3-7d83-8ab3-2177fc0c8739,01a28bbe-b8a3-7d83-8ab3-2187a2e1ee7a,2026-12-19T00:41:01Z,2026-12-19T00:48:02Z,01a288d7-34fd-7600-a870-caa894d4e485,01a288d7-353b-7c31-83ee-98d8f219cadd,milic|o|moriya|h,1,O. Milic,0.655,2,0.345,2842,18.62,9.8,0.6489396293617642,close,5.316,0
