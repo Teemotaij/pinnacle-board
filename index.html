@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>Tennis board</title>
+<style>
+:root {
+  --bg: #151a21; --surface: #1d242e; --line: #2b3441; --line-soft: #232b36;
+  --ink: #e4e9ef; --ink-dim: #9aa7b8; --ink-faint: #6b7889; --live: #e0a458;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px;
+       line-height: 1.45; font-feature-settings: "tnum" 1; }
+header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: .8rem 16px;
+         border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 2; }
+header h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+header .built { margin-left: auto; font: .78rem var(--mono); color: var(--ink-faint); }
+main { padding: 12px 16px 32px; max-width: 900px; }
+.bar { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: end; margin-bottom: .8rem; }
+.bar label { display: flex; flex-direction: column; font-size: .72rem; color: var(--ink-dim); gap: .15rem; }
+.bar select, .bar input { font: inherit; font-size: .86rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: .3rem .4rem; max-width: 100%; }
+.bar input { width: 11rem; }
+.bar a { font-size: .86rem; color: var(--ink-dim); padding-bottom: .35rem; }
+.count { font-size: .78rem; color: var(--ink-faint); margin: 0 0 .4rem; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { font-size: .7rem; font-weight: 500; color: var(--ink-faint); text-align: left; padding: .3rem .3rem;
+     border-bottom: 1px solid var(--line); }
+td { padding: .1rem .3rem .45rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+tr.ev td { padding: .5rem .3rem 0; border-bottom: 0; font-size: .72rem; color: var(--ink-faint); }
+th.n, td.n { text-align: right; font-family: var(--mono); font-size: .82rem; width: 3.6rem; }
+th.when, td.when { width: 4.4rem; }
+td.when .t { font-family: var(--mono); font-size: .86rem; }
+td.when .d, .sc { display: block; font-size: .72rem; color: var(--ink-faint); }
+.win { font-weight: 600; }
+.lose { color: var(--ink-dim); }
+td.n span, td.match .pl { display: block; line-height: 1.45rem; }
+/* One line per player, always, or the prices beside a long name stop sitting level with it. */
+td.match .pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st { display: inline-block; font-size: .66rem; padding: 0 .3rem; border-radius: 3px; margin-top: .15rem;
+      border: 1px solid var(--line); color: var(--ink-dim); }
+.st.live { color: var(--live); border-color: var(--live); }
+.mv { color: var(--live); }
+.dash { color: var(--ink-faint); }
+.foot { margin-top: 1.2rem; font-size: .74rem; color: var(--ink-faint); max-width: 40rem; }
+@media (max-width: 520px) {
+  body { font-size: 14px; }
+  th.n, td.n { width: 3.1rem; font-size: .76rem; }
+  th.when, td.when { width: 3.6rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tennis board</h1>
+  <span class="built">02 Jan 06:19 PST · built</span>
+</header>
+<main>
+  <div class="bar">
+    <label>Day
+      <select id="day" onchange="location.href = this.value + '.html'"><option value="2027-01-04">2027-01-04</option><option value="2027-01-02" selected>2027-01-02</option><option value="2027-01-01">2027-01-01</option><option value="2026-12-31">2026-12-31</option><option value="2026-12-20">2026-12-20</option><option value="2026-12-19">2026-12-19</option><option value="2026-12-18">2026-12-18</option><option value="2026-12-17">2026-12-17</option><option value="2026-12-16">2026-12-16</option><option value="2026-12-15">2026-12-15</option><option value="2026-12-14">2026-12-14</option><option value="2026-12-13">2026-12-13</option><option value="2026-12-12">2026-12-12</option><option value="2026-12-11">2026-12-11</option><option value="2026-12-10">2026-12-10</option><option value="2026-12-09">2026-12-09</option><option value="2026-12-08">2026-12-08</option><option value="2026-12-07">2026-12-07</option><option value="2026-12-06">2026-12-06</option><option value="2026-12-05">2026-12-05</option><option value="2026-12-04">2026-12-04</option><option value="2026-12-03">2026-12-03</option><option value="2026-12-02">2026-12-02</option><option value="2026-12-01">2026-12-01</option><option value="2026-11-30">2026-11-30</option><option value="2026-11-29">2026-11-29</option><option value="2026-11-28">2026-11-28</option><option value="2026-11-27">2026-11-27</option><option value="2026-11-26">2026-11-26</option><option value="2026-11-25">2026-11-25</option></select>
+    </label>
+    
+    <label>Tour
+      <select id="tour">
+        <option value="">Men &amp; women</option><option value="ATP">ATP</option><option value="WTA">WTA</option></select>
+    </label>
+    <label>Tournament
+      <select id="event">
+        <option value="">All</option><option value="ASB Classic - Auckland">ASB Classic - Auckland</option><option value="Brisbane International - Brisbane">Brisbane International - Brisbane</option><option value="United Cup - Australia">United Cup - Australia</option></select>
+    </label>
+    <label>Search
+      <input id="q" type="search" placeholder="player or event" autocomplete="off">
+    </label>
+  </div>
+  <p class="count"><span id="n">40</span> matches</p>
+  
+  <table>
+    <thead><tr>
+      <th class="when">Time</th><th>Match</th>
+      <th class="n">Open</th><th class="n">Now</th><th class="n">Close</th>
+    </tr></thead>
+    <tbody class="m" data-tour="ATP" data-event="United Cup - Australia" data-q="jiri lehecka stefanos tsitsipas united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">00:12</span><span class="mv">*</span>
+          <span class="d">Sat 02 Jan</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Jiri Lehecka</span>
+          <span class="pl lose">Stefanos Tsitsipas</span><span class="sc">7-6(4) 4-6 6-1</span>
+        </td>
+        <td class="n"><span>0.620</span><span>0.380</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.622</span><span>0.378</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="titouan droguet philip sekulic brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">00:20</span>
+          <span class="d">Sat 02 Jan</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Titouan Droguet</span>
+          <span class="pl lose">Philip Sekulic</span><span class="sc">6-1 6-4</span>
+        </td>
+        <td class="n"><span>0.761</span><span>0.239</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.778</span><span>0.222</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="United Cup - Australia" data-q="cori gauff yulia putintseva united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">01:45</span>
+          <span class="d">Sat 02 Jan</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl win">Cori Gauff</span>
+          <span class="pl lose">Yulia Putintseva</span><span class="sc">6-1 6-1</span>
+        </td>
+        <td class="n"><span>0.886</span><span>0.114</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.883</span><span>0.117</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="United Cup - Australia" data-q="ben shelton alexander shevchenko united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">03:00</span>
+          <span class="d">Sat 02 Jan</span><span class="st live">started</span></td>
+        <td class="match">
+          <span class="pl">Ben Shelton</span>
+          <span class="pl">Alexander Shevchenko</span>
+        </td>
+        <td class="n"><span>0.865</span><span>0.135</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.868</span><span>0.132</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="irene burillo mai hontama asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q1</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:00</span>
+          <span class="d">Sat 02 Jan</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Irene Burillo</span>
+          <span class="pl win">Mai Hontama</span><span class="sc">6-2 6-4</span>
+        </td>
+        <td class="n"><span>0.289</span><span>0.711</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.282</span><span>0.718</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="cruz hewitt bu yunchaokete brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>Q1</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">04:00</span>
+          <span class="d">Sat 02 Jan</span><span class="st">final</span></td>
+        <td class="match">
+          <span class="pl lose">Cruz Hewitt</span>
+          <span class="pl win">Bu Yunchaokete</span><span class="sc">6-3 1-6 6-3</span>
+        </td>
+        <td class="n"><span>0.302</span><span>0.698</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+        <td class="n"><span>0.260</span><span>0.740</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="anna siskova mary stoiana asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q3</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">14:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Anna Siskova</span>
+          <span class="pl">Mary Stoiana</span>
+        </td>
+        <td class="n"><span>0.335</span><span>0.665</span>
+        </td>
+        <td class="n"><span title="+192">0.320</span><span title="-235">0.680</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="mai hontama guiomar zuleta de reales asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q3</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">14:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Mai Hontama</span>
+          <span class="pl">Guiomar Zuleta De Reales</span>
+        </td>
+        <td class="n"><span>0.500</span><span>0.500</span>
+        </td>
+        <td class="n"><span title="-113">0.509</span><span title="-105">0.491</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="yeon woo ku elizabeth mandlik asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q3</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">14:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Yeon Woo Ku</span>
+          <span class="pl">Elizabeth Mandlik</span>
+        </td>
+        <td class="n"><span>0.546</span><span>0.454</span>
+        </td>
+        <td class="n"><span title="-131">0.546</span><span title="+110">0.454</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="aishi das lisa pigato asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q3</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">15:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Aishi Das</span>
+          <span class="pl">Lisa Pigato</span>
+        </td>
+        <td class="n"><span>0.145</span><span>0.855</span>
+        </td>
+        <td class="n"><span title="+598">0.117</span><span title="-956">0.883</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="ASB Classic - Auckland" data-q="caroline dolehide oksana selekhmeteva asb classic - auckland">
+      <tr class="ev"><td colspan="5"><span>ASB Classic - Auckland</span> · <span>Q3</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">15:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Caroline Dolehide</span>
+          <span class="pl">Oksana Selekhmeteva</span>
+        </td>
+        <td class="n"><span>0.620</span><span>0.380</span>
+        </td>
+        <td class="n"><span title="-177">0.618</span><span title="+148">0.382</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="United Cup - Australia" data-q="alexander blockx tomas martin etcheverry united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">15:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Alexander Blockx</span>
+          <span class="pl">Tomas Martin Etcheverry</span>
+        </td>
+        <td class="n"><span>0.605</span><span>0.395</span>
+        </td>
+        <td class="n"><span title="-158">0.601</span><span title="+143">0.399</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="alexander zverev adolfo daniel vallejo brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Alexander Zverev</span>
+          <span class="pl">Adolfo Daniel Vallejo</span>
+        </td>
+        <td class="n"><span>0.914</span><span>0.086</span>
+        </td>
+        <td class="n"><span title="-1384">0.914</span><span title="+825">0.086</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="ann li liudmila samsonova brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Ann Li</span>
+          <span class="pl">Liudmila Samsonova</span>
+        </td>
+        <td class="n"><span>0.554</span><span>0.446</span>
+        </td>
+        <td class="n"><span title="-136">0.559</span><span title="+118">0.441</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="benjamin bonzi jacob fearnley brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Benjamin Bonzi</span>
+          <span class="pl">Jacob Fearnley</span>
+        </td>
+        <td class="n"><span>0.419</span><span>0.581</span>
+        </td>
+        <td class="n"><span title="+132">0.409</span><span title="-158">0.591</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="ekaterina alexandrova sara bejlek brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Ekaterina Alexandrova</span>
+          <span class="pl">Sara Bejlek</span>
+        </td>
+        <td class="n"><span>0.647</span><span>0.353</span>
+        </td>
+        <td class="n"><span title="-181">0.628</span><span title="+157">0.372</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="grigor dimitrov lloyd harris brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Grigor Dimitrov</span>
+          <span class="pl">Lloyd Harris</span>
+        </td>
+        <td class="n"><span>0.534</span><span>0.466</span>
+        </td>
+        <td class="n"><span title="-127">0.538</span><span title="+107">0.462</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="jasmine paolini anhelina kalinina brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Jasmine Paolini</span>
+          <span class="pl">Anhelina Kalinina</span>
+        </td>
+        <td class="n"><span>0.678</span><span>0.322</span>
+        </td>
+        <td class="n"><span title="-249">0.697</span><span title="+212">0.303</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="max purcell henrique rocha brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>Q3</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Max Purcell</span>
+          <span class="pl">Henrique Rocha</span>
+        </td>
+        <td class="n"><span>0.543</span><span>0.457</span>
+        </td>
+        <td class="n"><span title="-114">0.511</span><span title="-104">0.489</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="peyton stearns zeynep sonmez brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Peyton Stearns</span>
+          <span class="pl">Zeynep Sonmez</span>
+        </td>
+        <td class="n"><span>0.514</span><span>0.486</span>
+        </td>
+        <td class="n"><span title="-113">0.513</span><span title="-102">0.487</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="tatjana maria katie boulter brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Tatjana Maria</span>
+          <span class="pl">Katie Boulter</span>
+        </td>
+        <td class="n"><span>0.355</span><span>0.645</span>
+        </td>
+        <td class="n"><span title="+194">0.323</span><span title="-226">0.677</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="taylor harry fritz alexei popyrin brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Taylor Harry Fritz</span>
+          <span class="pl">Alexei Popyrin</span>
+        </td>
+        <td class="n"><span>0.828</span><span>0.172</span>
+        </td>
+        <td class="n"><span title="-512">0.820</span><span title="+408">0.180</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="United Cup - Australia" data-q="elise mertens solana sierra united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">16:40</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Elise Mertens</span>
+          <span class="pl">Solana Sierra</span>
+        </td>
+        <td class="n"><span>0.874</span><span>0.126</span>
+        </td>
+        <td class="n"><span title="-837">0.878</span><span title="+624">0.122</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="brandon nakashima james duckworth brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Brandon Nakashima</span>
+          <span class="pl">James Duckworth</span>
+        </td>
+        <td class="n"><span>0.788</span><span>0.212</span>
+        </td>
+        <td class="n"><span title="-446">0.801</span><span title="+361">0.199</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="denis shapovalov daniil medvedev brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Denis Shapovalov</span>
+          <span class="pl">Daniil Medvedev</span>
+        </td>
+        <td class="n"><span>0.266</span><span>0.734</span>
+        </td>
+        <td class="n"><span title="+262">0.259</span><span title="-313">0.741</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="facundo diaz acosta adrian mannarino brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Facundo Diaz Acosta</span>
+          <span class="pl">Adrian Mannarino</span>
+        </td>
+        <td class="n"><span>0.437</span><span>0.563</span>
+        </td>
+        <td class="n"><span title="+115">0.448</span><span title="-132">0.552</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="kamilla rakhimova daria kasatkina brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Kamilla Rakhimova</span>
+          <span class="pl">Daria Kasatkina</span>
+        </td>
+        <td class="n"><span>0.502</span><span>0.498</span>
+        </td>
+        <td class="n"><span title="-119">0.527</span><span title="+104">0.473</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="nuno borges sebastian baez brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Nuno Borges</span>
+          <span class="pl">Sebastian Baez</span>
+        </td>
+        <td class="n"><span>0.726</span><span>0.274</span>
+        </td>
+        <td class="n"><span title="-326">0.749</span><span title="+272">0.251</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="quentin halys arthur rinderknech brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Quentin Halys</span>
+          <span class="pl">Arthur Rinderknech</span>
+        </td>
+        <td class="n"><span>0.514</span><span>0.486</span>
+        </td>
+        <td class="n"><span title="-113">0.514</span><span title="-101">0.486</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="thiago agustin tirante alex de minaur brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Thiago Agustin Tirante</span>
+          <span class="pl">Alex De Minaur</span>
+        </td>
+        <td class="n"><span>0.225</span><span>0.775</span>
+        </td>
+        <td class="n"><span title="+312">0.225</span><span title="-379">0.775</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="tomas machac learner tien brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Tomas Machac</span>
+          <span class="pl">Learner Tien</span>
+        </td>
+        <td class="n"><span>0.403</span><span>0.597</span>
+        </td>
+        <td class="n"><span title="+138">0.403</span><span title="-159">0.597</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="ugo humbert ignacio buse brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">17:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Ugo Humbert</span>
+          <span class="pl">Ignacio Buse</span>
+        </td>
+        <td class="n"><span>0.656</span><span>0.344</span>
+        </td>
+        <td class="n"><span title="-190">0.638</span><span title="+164">0.362</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="ashlyn krueger kimberly birrell brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">18:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Ashlyn Krueger</span>
+          <span class="pl">Kimberly Birrell</span>
+        </td>
+        <td class="n"><span>0.614</span><span>0.386</span>
+        </td>
+        <td class="n"><span title="-166">0.607</span><span title="+144">0.393</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="emerson jones cristina bucsa brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">18:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Emerson Jones</span>
+          <span class="pl">Cristina Bucsa</span>
+        </td>
+        <td class="n"><span>0.512</span><span>0.488</span>
+        </td>
+        <td class="n"><span title="-116">0.521</span><span title="+102">0.479</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="United Cup - Australia" data-q="yannick hanfmann jerome kym united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">19:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Yannick Hanfmann</span>
+          <span class="pl">Jerome Kym</span>
+        </td>
+        <td class="n"><span>0.453</span><span>0.547</span>
+        </td>
+        <td class="n"><span title="+121">0.440</span><span title="-134">0.560</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="United Cup - Australia" data-q="tamara korpatsch belinda bencic united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">19:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Tamara Korpatsch</span>
+          <span class="pl">Belinda Bencic</span>
+        </td>
+        <td class="n"><span>0.122</span><span>0.878</span>
+        </td>
+        <td class="n"><span title="+622">0.122</span><span title="-833">0.878</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="alycia parks elena gabriela ruse brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">20:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Alycia Parks</span>
+          <span class="pl">Elena Gabriela Ruse</span>
+        </td>
+        <td class="n"><span>0.414</span><span>0.586</span>
+        </td>
+        <td class="n"><span title="+135">0.409</span><span title="-155">0.591</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="ATP" data-event="Brisbane International - Brisbane" data-q="diego dedura jaime faria brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>ATP</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">20:00</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Diego Dedura</span>
+          <span class="pl">Jaime Faria</span>
+        </td>
+        <td class="n"><span>0.284</span><span>0.716</span>
+        </td>
+        <td class="n"><span title="+237">0.280</span><span title="-280">0.720</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="Brisbane International - Brisbane" data-q="nikola bartunkova magdalena frech brisbane international - brisbane">
+      <tr class="ev"><td colspan="5"><span>Brisbane International - Brisbane</span> · <span>R32</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">21:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Nikola Bartunkova</span>
+          <span class="pl">Magdalena Frech</span>
+        </td>
+        <td class="n"><span>0.724</span><span>0.276</span>
+        </td>
+        <td class="n"><span title="-314">0.742</span><span title="+263">0.258</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+    <tbody class="m" data-tour="WTA" data-event="United Cup - Australia" data-q="talia gibson emma raducanu united cup - australia">
+      <tr class="ev"><td colspan="5"><span>United Cup - Australia</span> · <span>RR</span> · <span>WTA</span></td></tr>
+      <tr>
+        <td class="when"><span class="t">22:30</span>
+          <span class="d">Sat 02 Jan</span></td>
+        <td class="match">
+          <span class="pl">Talia Gibson</span>
+          <span class="pl">Emma Raducanu</span>
+        </td>
+        <td class="n"><span>0.440</span><span>0.560</span>
+        </td>
+        <td class="n"><span title="+122">0.438</span><span title="-135">0.562</span>
+        </td>
+        <td class="n"><span class="dash">—</span><span class="dash">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <p class="foot">Prices are implied probabilities with the margin removed, first player on top. Open is the
+    opening line; Now is Pinnacle at build time (tap for the American price); Close is the last pre-match price.
+    Times are PST; an asterisk marks a match Pinnacle has moved later.</p>
+</main>
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody.m'));
+  var tour = document.getElementById('tour'), ev = document.getElementById('event'),
+      q = document.getElementById('q'), n = document.getElementById('n');
+  if (!tour) return;
+  function fold(s) { return (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function apply() {
+    var t = tour.value, e = ev.value, terms = fold(q.value).split(/\s+/).filter(Boolean), shown = 0;
+    rows.forEach(function (r) {
+      var ok = (!t || r.getAttribute('data-tour') === t) && (!e || r.getAttribute('data-event') === e);
+      if (ok) { var hay = r.getAttribute('data-q'); ok = terms.every(function (w) { return hay.indexOf(w) >= 0; }); }
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    n.textContent = shown;
+  }
+  tour.addEventListener('change', apply); ev.addEventListener('change', apply); q.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
